@@ -40,7 +40,7 @@ public class EscapeRoom
 
   public static void main(String[] args) 
   {      
-    // welcome message
+// welcome message
     System.out.println("Welcome to EscapeRoom!");
     System.out.println("Get to the other side of the room, avoiding walls and invisible traps,");
     System.out.println("pick up all the prizes.\n");
@@ -48,9 +48,9 @@ public class EscapeRoom
     GameGUI game = new GameGUI();
     game.createBoard();
 
-    // size of move
+// size of move
     int m = 60; 
-    // individual player moves
+// individual player moves
     int px = 0;
     int py = 0; 
     
@@ -59,13 +59,13 @@ public class EscapeRoom
     Scanner in = new Scanner(System.in);
     String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
     "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
-    "pickup", "p", "quit", "q", "replay", "help", "?"};
+    "pickup", "p", "quit", "q", "replay", "help", "?", " "};
   
-    // set up game
+// set up game
     boolean play = true;
     while (play)
     {
-      // get a valid command from the player
+// get a valid command from the player
       System.out.print("Enter command: ");
       String input = UserInput.getValidInput(validCommands);
 
@@ -73,7 +73,7 @@ public class EscapeRoom
       px = 0;
       py = 0;
 
-      // decide which direction to move, one space (m) at a time
+// decide which direction to move, one space (m) at a time
       if (input.equals("right") || input.equals("r"))
       {
         px = m;
@@ -97,14 +97,31 @@ public class EscapeRoom
       else if (input.equals("help") || input.equals("?"))
       {
             System.out.println("Valid Commands: ");
-            System.out.println("right, left, up, down, r, l, u, d, jump, jr, jumpleft, jl, jumpup, ju, jumpdown, jd, pickup, p, quit, q, replay, help, ? ");      
+            System.out.println("right, left, up, down, r, l, u, d, jump, jr, jumpleft, jl, jumpup, ju, jumpdown, jd, pickup, p, quit, q, replay, help, ?, or space bar");      
+      }
+// jump over one space by moving two spaces (2 * m), space bar jumps right
+      else if (input.equals(" ") || input.equals("jump") || input.equals("jr"))
+      {
+        px = 2 * m;
+      }
+      else if (input.equals("jumpleft") || input.equals("jl"))
+      {
+        px = -2 * m;
+      }
+      else if (input.equals("jumpup") || input.equals("ju"))
+      {
+        py = -2 * m;
+      }
+      else if (input.equals("jumpdown") || input.equals("jd"))
+      {
+        py = 2 * m;
       }
       else
       {
         System.out.println("That command is not working yet.");
       }
 
-      // move the player and add the result (0 or a penalty) to the score
+// move the player and add the result (0 or a penalty) to the score
       if (px != 0 || py != 0)
       {
         score += game.movePlayer(px, py);
