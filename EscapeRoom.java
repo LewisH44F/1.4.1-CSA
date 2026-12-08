@@ -65,10 +65,46 @@ public class EscapeRoom
     boolean play = true;
     while (play)
     {
-      /* TODO: get all the commands working */
-	  /* Your code here */
-    
-      
+      // get a valid command from the player
+      System.out.print("Enter command: ");
+      String input = UserInput.getValidInput(validCommands);
+
+      // reset the move amounts so the last move does not carry over
+      px = 0;
+      py = 0;
+
+      // decide which direction to move, one space (m) at a time
+      if (input.equals("right") || input.equals("r"))
+      {
+        px = m;
+      }
+      else if (input.equals("left") || input.equals("l"))
+      {
+        px = -m;
+      }
+      else if (input.equals("up") || input.equals("u"))
+      {
+        py = -m;
+      }
+      else if (input.equals("down") || input.equals("d"))
+      {
+        py = m;
+      }
+      else if (input.equals("quit") || input.equals("q"))
+      {
+        play = false;
+      }
+      else
+      {
+        System.out.println("That command is not working yet.");
+      }
+
+      // move the player and add the result (0 or a penalty) to the score
+      if (px != 0 || py != 0)
+      {
+        score += game.movePlayer(px, py);
+        System.out.println("score=" + score + " steps=" + game.getSteps());
+      }
     }
 
   
