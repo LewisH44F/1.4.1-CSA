@@ -62,12 +62,27 @@ public class EscapeRoom
     "pickup", "p", "quit", "q", "replay", "help", "?", " "};
   
 // set up game
-    boolean play = true;
-    while (play)
-    {
+  boolean play = true;
+  while (play)
+  {
 // get a valid command from the player
-      System.out.print("Enter command: ");
-      String input = UserInput.getValidInput(validCommands);
+    System.out.print("Enter command: ");
+            boolean valid = false;
+      do
+      {
+          String input = UserInput.getLine().toLowerCase();
+          for(String str : validCommands)
+          {
+              if(input.equals(str.toLowerCase()))
+                  valid = true;
+          }
+          if(!valid)
+              score-= 5;
+              System.out.println("score =" + score);
+              System.out.print("Invalid input. Please try again\n>");
+
+          
+      }
 
       // reset the move amounts so the last move does not carry over
       px = 0;
