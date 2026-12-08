@@ -94,6 +94,11 @@ public class EscapeRoom
       {
         play = false;
       }
+      else if (input.equals("help") || input.equals("?"))
+      {
+            System.out.println("Valid Commands: ");
+            System.out.println("right, left, up, down, r, l, u, d, jump, jr, jumpleft, jl, jumpup, ju, jumpdown, jd, pickup, p, quit, q, replay, help, ? ");      
+      }
       else
       {
         System.out.println("That command is not working yet.");
