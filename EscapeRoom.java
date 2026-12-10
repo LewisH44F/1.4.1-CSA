@@ -111,7 +111,18 @@ public class EscapeRoom
       }
       else if (input.equals("quit") || input.equals("q"))
       {
-        play = false;
+        System.out.println("Do you want to play again");
+        String replay = in.nextLine().toLowerCase();
+        if (replay.equals("yes"))
+        {
+        game = new GameGUI();
+        game.createBoard();
+        }
+        else
+        {
+          play = false;
+        }
+
       }
       else if (input.equals("help") || input.equals("?"))
       {
@@ -143,15 +154,12 @@ public class EscapeRoom
 // move the player and add the result (0 or a penalty) to the score
       if (px != 0 || py != 0)
       {
-        // check the space the player is moving to for a trap, and spring it if there is one
-        if (game.isTrap(px, py))
-        {
-          score += game.springTrap(px, py);
-        }
         score += game.movePlayer(px, py);
         System.out.println("score=" + score + " steps=" + game.getSteps());
       }
     }
+
+  
 
     score += game.endGame();
 
@@ -159,3 +167,5 @@ public class EscapeRoom
     System.out.println("steps=" + game.getSteps());
   }
 }
+
+        
