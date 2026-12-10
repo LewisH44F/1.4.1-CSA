@@ -143,12 +143,15 @@ public class EscapeRoom
 // move the player and add the result (0 or a penalty) to the score
       if (px != 0 || py != 0)
       {
+        // check the space the player is moving to for a trap, and spring it if there is one
+        if (game.isTrap(px, py))
+        {
+          score += game.springTrap(px, py);
+        }
         score += game.movePlayer(px, py);
         System.out.println("score=" + score + " steps=" + game.getSteps());
       }
     }
-
-  
 
     score += game.endGame();
 
