@@ -146,6 +146,12 @@ public class EscapeRoom
       {
         py = 2 * m;
       }
+// pick up a prize on the current square, +10 if there is one, -10 if not
+      else if (input.equals("pickup") || input.equals("p"))
+      {
+        score += game.pickupPrize();
+        System.out.println("score=" + score);
+      }
       else
       {
         System.out.println("That command is not working yet.");
@@ -154,6 +160,11 @@ public class EscapeRoom
 // move the player and add the result (0 or a penalty) to the score
       if (px != 0 || py != 0)
       {
+        // check the space the player is moving to for a trap, and spring it if there is one
+        if (game.isTrap(px, py))
+        {
+          score += game.springTrap(px, py);
+        }
         score += game.movePlayer(px, py);
         System.out.println("score=" + score + " steps=" + game.getSteps());
       }
