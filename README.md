@@ -1,7 +1,12 @@
 # 1.4.1-CSA
 
 ## Project Backlog 
+
 <img width="1078" height="703" alt="Screenshot 2026-12-11 095653" src="https://github.com/user-attachments/assets/5a3f4d3d-6a24-49ca-a867-a38595037800" />
 
+<img width="1117" height="491" alt="Screenshot 2026-12-11 095713" src="https://github.com/user-attachments/assets/b48e9848-c2bf-462f-b7e3-9a77143fa4e9" />
+
+We compleated our backlog on Github Projects. We made a list of tasks we had do and individualy dragged them to the inprogress catagory and compleated catagory when we finished. 
 
 ## Code and Output Screenshots
+
