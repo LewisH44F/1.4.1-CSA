@@ -9,4 +9,8 @@
 We compleated our backlog on Github Projects. We made a list of tasks we had do and individualy dragged them to the inprogress catagory and compleated catagory when we finished. 
 
 ## Code and Output Screenshots
+<img width="517" height="813" alt="image" src="https://github.com/user-attachments/assets/09c4488d-498e-4f95-8460-e48269091a73" />
+<img width="1280" height="736" alt="image" src="https://github.com/user-attachments/assets/004e0060-2107-476b-aa2a-09c3aa916713" />
+
+
 
