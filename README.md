@@ -14,3 +14,7 @@ We compleated our backlog on Github Projects. We made a list of tasks we had do 
 
 
 
+
+https://github.com/user-attachments/assets/eb8d0bbf-d7ae-4091-a7d0-9757e55f9459
+
+
